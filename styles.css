@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary-color: #2D3748;
+  --secondary-color: #718096;
+  --accent-color: #B7791F;
+  --accent-light: #DD6B20;
+  --white: #FFFFFF;
+  --light-gray: #F7FAFC;
+  --dark-gray: #1A202C;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: var(--primary-color);
+  background-color: var(--light-gray);
+  line-height: 1.6;
+}
+
+/* Section transition effect */
+
+section {
+  position: relative;
+  padding: 5rem 5%;
+}
+
+section::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to bottom right, var(--light-gray), var(--white));
+  transform: skewY(-3deg);
+  z-index: -1;
+}
+
+/* Top Bar (Logo Area) */
+.top-bar {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 40px;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: black;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 5%;
+  background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+              url('images/hero-banner.png') no-repeat center center/cover;
+  color: var(--light-gray);
+  text-align: center;
+  height: 100vh;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: var(--light-gray);
+  animation: fadeInUp 1.2s ease-in-out;
+}
+
+/* Download Buttons */
+.download-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn.black {
+  background-color: var(--white);
+  color: var(--dark-gray);
+}
+
+.btn.white {
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+/* Features Section */
+.features {
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 10px auto;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+  border-radius: 2px;
+}
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 5rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.feature-row.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.feature-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+}
+
+.feature-image img:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.feature-text {
+  flex: 1;
+  background: var(--light-gray);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.feature-text:hover {
+  transform: translateY(-5px);
+}
+
+.feature-text h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--accent-light);
+}
+
+.feature-text p {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* Download Section */
+.download {
+  padding: 6rem 5%;
+  text-align: center;
+  background: linear-gradient(135deg, #1A202C, #2D3748, #4A5568);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.download h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.download p {
+  font-size: 1.2rem;
+  color: #ddd;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+/* QR & Buttons Layout */
+.download-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+/* QR Code Styling */
+.qr img {
+  max-width: 160px;
+  border: 6px solid var(--white);
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+
+/* Download Buttons */
+.download-btns.vertical {
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.download-btns.vertical .btn {
+  width: 260px;
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Gradient Hover Glow */
+.download-btns.vertical .btn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 200%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: all 0.6s ease;
+}
+
+.download-btns.vertical .btn:hover::after {
+  left: 100%;
+}
+
+.download-btns.vertical .btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+/* Floating Animation */
+.qr, .download-btns.vertical {
+  animation: floatUpDown 4s ease-in-out infinite;
+}
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(to top, #1A202C, #2D3748);
+  color: #bbb;
+  padding: 40px 60px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 180px;
+  margin: 20px;
+}
+
+.footer-column h3 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover,
+.social-icons a:hover {
+  color: darkorange;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.footer-description {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .feature-row,
+  .feature-row.reverse {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .top-bar {
+    top: 15px;
+    left: 20px;
+  }
+
+  .feature-text {
+    text-align: center;
+  }
+}
+/* Smooth Scroll */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* Section Transition Effects */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SVG Divider Styling */
+.section-divider {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.section-divider svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+.section-divider path {
+  fill:  #DD6B20; /* Default fill for dividers */
+}
+
+/* Hero Section with Parallax */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 5%;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+              url('images/hero-banner.png') no-repeat center center / cover;
+  background-attachment: fixed; /* Parallax effect */
+  color: var(--light-gray);
+  text-align: center;
+  height: 100vh;
+  justify-content: center;
+  position: relative;
+}
